@@ -21,11 +21,11 @@ python build.py build                       # -> build/searxng[.exe], build/buil
 python smoke.py                             # binary + settings.yml in an empty dir, ~8 queries
 ```
 
-You need Python 3.13 and a C compiler (gcc/clang; MSVC on Windows). Run `build/searxng` next to a `settings.yml` (see `nuitka/settings.yml`), or set `SEARXNG_SETTINGS_PATH`. On the first start it unpacks itself to `<user cache dir>/searxng/<version>-<hash>/` (`$XDG_CACHE_HOME` or else `~/.cache` on Linux and macOS, `%LOCALAPPDATA%` on Windows). Later starts reuse that directory. The hash covers everything that goes into the binary (sources, flags, installed package versions), so a new build never reuses a stale extraction. The server executable in it (`searxng.bin`, `searxng.exe` on Windows; `server_executable` in `build-info.json`) also runs on its own, without the launcher.
+You need Python 3.14.10 and a C compiler (gcc/clang; MSVC on Windows). Run `build/searxng` next to a `settings.yml` (see `nuitka/settings.yml`), or set `SEARXNG_SETTINGS_PATH`. On the first start it unpacks itself to `<user cache dir>/searxng/<version>-<hash>/` (`$XDG_CACHE_HOME` or else `~/.cache` on Linux and macOS, `%LOCALAPPDATA%` on Windows). Later starts reuse that directory. The hash covers everything that goes into the binary (sources, flags, installed package versions), so a new build never reuses a stale extraction. The server executable in it (`searxng.bin`, `searxng.exe` on Windows; `server_executable` in `build-info.json`) also runs on its own, without the launcher.
 
 ## Releasing
 
-`.github/workflows/release.yml` runs on `v*` tags; started by hand it is a full dry run without the publish job. It calls the ci workflow (build, smoke test and client tests on every platform), then:
+`.github/workflows/release.yml` runs on `v*` tags; started by hand it is a full dry run without the npm publish job. Setting `release_tag` additionally creates a prerelease GitHub Release with only the ARM64 platform package, the main package and their checksums, still without publishing to npm. The workflow calls the ci workflow (build, smoke test and client tests on every platform), then:
 
 1. `scripts/assemble-packages.ts` turns the build artifacts into `@searxng-js/<target>` packages (binary, `index.js` for Node, `index.bun.js` for Bun's file import, `BUILD-INFO.json` with the SHA-256, AGPL `LICENSE`, `THIRD-PARTY-NOTICES.md` with the corresponding source, `licenses/` from the bundled Python distributions and CPython).
 2. `scripts/pack.ts` packs them and the main package, adding `optionalDependencies` on the platform packages at the same version only for `npm pack`.

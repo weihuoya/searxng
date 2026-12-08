@@ -3,12 +3,18 @@ name: release
 # Builds and tests the binaries (the ci workflow), assembles and packs the npm
 # packages, install-tests them on every platform through a local registry, and
 # on a v* tag publishes them with npm trusted publishing (OIDC, no token) and
-# creates the GitHub release. Run it by hand for a full dry run.
+# creates the GitHub release. Run it by hand for a full dry run; release_tag
+# additionally publishes only the ARM64 packages to GitHub, without npm.
 # First release: see "Releasing" in README.md (scripts/bootstrap-npm.ts).
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Optional GitHub Release tag for ARM64 packages (no npm publish)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -77,6 +83,35 @@ jobs:
           path: dist-npm/tarballs
       # bun also checks an app built with bun build --compile, as sex ships it
       - run: bun scripts/install-test.ts --tarballs dist-npm/tarballs --pm ${{ matrix.pm }} ${{ matrix.pm == 'bun' && '--compile' || '' }}
+
+  github-release:
+    if: inputs.release_tag != ''
+    needs: install-test
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: tarballs
+          path: tarballs
+      - name: Select the ARM64 packages
+        run: |
+          mkdir release
+          cp tarballs/searxng-js-linux-arm64-*.tgz tarballs/searxng-js-searxng-*.tgz release/
+          cd release
+          sha256sum *.tgz > SHA256SUMS
+      - name: Create the GitHub Release without publishing to npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release create "$TAG" release/* \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --notes "Linux ARM64 packages, tested with npm and Bun. This workflow run does not publish to npm." \
+            --prerelease
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')

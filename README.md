@@ -177,7 +177,7 @@ python build.py build      # -> build/searxng[.exe]
 python smoke.py            # starts the binary and runs a few real queries
 ```
 
-You need Python 3.13 and a C compiler. To run the client tests against your build, run `SEARXNG_BINARY=../../nuitka/build/searxng bun test` in `packages/client`. The release process is described in [docs/internals.md](docs/internals.md#releasing).
+You need Python 3.14.10 and a C compiler. To run the client tests against your build, run `SEARXNG_BINARY=../../nuitka/build/searxng bun test` in `packages/client`. The release process is described in [docs/internals.md](docs/internals.md#releasing).
 
 ## Licence
 

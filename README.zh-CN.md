@@ -177,7 +177,7 @@ python build.py build      # -> build/searxng[.exe]
 python smoke.py            # 启动二进制并跑几个真实查询
 ```
 
-需要 Python 3.13 和 C 编译器。用自己构建的二进制跑客户端测试：在 `packages/client` 下执行 `SEARXNG_BINARY=../../nuitka/build/searxng bun test`。发布流程见 [docs/internals.md](docs/internals.md#releasing)。
+需要 Python 3.14.10 和 C 编译器。用自己构建的二进制跑客户端测试：在 `packages/client` 下执行 `SEARXNG_BINARY=../../nuitka/build/searxng bun test`。发布流程见 [docs/internals.md](docs/internals.md#releasing)。
 
 ## 许可证
 
