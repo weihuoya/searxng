@@ -136,7 +136,7 @@ const COVERED_NATIVE: RegExp[] = [
   /^(lxml|markupsafe|msgspec|yaml|curl_cffi|curl_cffi\.libs)\//, // wheels; their libraries are in static/
   /^(libpython3[.0-9]*\.(so[.0-9]*|dylib)|python3[0-9]*\.dll)$/,
   /^(libssl|libcrypto)[-.0-9]*\.(so[.0-9]*|dylib|dll)$/,
-  /^(libffi|libbz2|liblzma|libsqlite3|libreadline|libtinfo|libuuid)[-.0-9]*\.(so[.0-9]*|dylib|dll)$/,
+  /^(libffi|libbz2|liblzma|libsqlite3|libreadline|libtinfo|libuuid|libzstd)[-.0-9]*\.(so[.0-9]*|dylib|dll)$/,
   /^sqlite3\.dll$/,
   /^vcruntime140(_1)?\.dll$/,
 ];

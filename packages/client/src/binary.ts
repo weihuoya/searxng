@@ -18,6 +18,7 @@ export class SearxngBinaryError extends Error {
 // installed for the other targets).
 async function importPlatformPackage(): Promise<string | undefined> {
   if (process.platform === "linux" && process.arch === "x64") return (await import("@searxng-js/linux-x64")).default;
+  if (process.platform === "linux" && process.arch === "arm64") return (await import("@searxng-js/linux-arm64")).default;
   if (process.platform === "darwin" && process.arch === "arm64") return (await import("@searxng-js/darwin-arm64")).default;
   if (process.platform === "win32" && process.arch === "x64") return (await import("@searxng-js/win32-x64")).default;
   return undefined;

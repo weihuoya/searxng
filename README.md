@@ -49,6 +49,7 @@ Requires Node ≥ 20.3 or Bun. Your package manager installs only the binary pac
 | platform | package | notes |
 |---|---|---|
 | Linux x64 | `@searxng-js/linux-x64` | glibc 2.35 or newer (Ubuntu 22.04, Debian 12 and later); no musl/Alpine |
+| Linux arm64 | `@searxng-js/linux-arm64` | glibc 2.35 or newer (Ubuntu 22.04, Debian 12 and later); no musl/Alpine |
 | macOS arm64 | `@searxng-js/darwin-arm64` | Apple silicon |
 | Windows x64 | `@searxng-js/win32-x64` | |
 
@@ -163,7 +164,7 @@ The details are in [docs/internals.md](docs/internals.md): the size and startup 
 - **The JSON API only.** The HTML UI ships without CSS, JS and translations.
 - **No valkey/redis.** Setting `valkey.url` makes the server fail at startup, so there is no limiter backed by valkey.
 - **Engines can block or rate-limit you**, as with any SearXNG instance. Cloud and CI IPs get blocked more often; check `unresponsive_engines`.
-- **Prebuilt binaries only for linux-x64 (glibc), darwin-arm64 and win32-x64.** The macOS binary is not signed or notarized.
+- **Prebuilt binaries only for linux-x64, linux-arm64 (glibc), darwin-arm64 and win32-x64.** The macOS binary is not signed or notarized.
 - **Memory:** on Linux about 95 MiB RSS idle and 120 MiB after a few searches, close to SearXNG run from source (about 80 and 115 MiB). Fewer engines (`use_default_settings.engines.keep_only` in your settings) use less.
 
 ## Building from source
@@ -176,7 +177,7 @@ python build.py build      # -> build/searxng[.exe]
 python smoke.py            # starts the binary and runs a few real queries
 ```
 
-You need Python 3.13 and a C compiler. To run the client tests against your build, run `SEARXNG_BINARY=../../nuitka/build/searxng bun test` in `packages/client`. The release process is described in [docs/internals.md](docs/internals.md#releasing).
+You need Python 3.14.10 and a C compiler. To run the client tests against your build, run `SEARXNG_BINARY=../../nuitka/build/searxng bun test` in `packages/client`. The release process is described in [docs/internals.md](docs/internals.md#releasing).
 
 ## Licence
 
