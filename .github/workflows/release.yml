@@ -49,8 +49,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - uses: actions/download-artifact@v8
         with:
-          pattern: searxng-*
-          path: artifacts
+          name: searxng-linux-arm64
+          path: artifacts/searxng-linux-arm64
       - run: bun scripts/assemble-packages.ts --artifacts artifacts
       - run: bun scripts/pack.ts
       - uses: actions/upload-artifact@v7
