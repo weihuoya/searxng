@@ -58,6 +58,7 @@ per build, and `scripts/assemble-packages.ts` refuses a build that contains a li
 | libffi | Linux, Windows (and in cffi) | MIT | `libffi/LICENSE` |
 | bzip2 1.0.8 | Linux; static in `_bz2` elsewhere | bzip2 (BSD-style) | `system-libs/bzip2-1.0.8/LICENSE` |
 | XZ Utils / liblzma 5.2 | Linux; static in `_lzma` elsewhere | public domain (5.2) | `system-libs/xz-5.2.5/COPYING` |
+| Zstandard 1.4.8 | Linux | BSD-3-Clause | `system-libs/zstd-1.4.8/LICENSE` |
 | SQLite | Linux, Windows; static in `_sqlite3` on macOS | public domain | `system-libs/sqlite/PUBLIC-DOMAIN.txt` |
 | GNU readline 8 | Linux | GPL-3.0-or-later (combined with the AGPL-3.0 binary under AGPL section 13) | `system-libs/readline-8/COPYING` |
 | ncurses 6.3 (libtinfo) | Linux | MIT-X11 | `system-libs/ncurses-6.3/COPYING` |
