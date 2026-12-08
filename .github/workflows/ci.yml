@@ -26,10 +26,7 @@ jobs:
           # Linux builds on the oldest supported Ubuntu on purpose: compiled code
           # needs the build host's glibc or newer (22.04: 2.35). The linux-test
           # job below runs this binary on the newest Ubuntu.
-          - { os: ubuntu-22.04, target: linux-x64 }
           - { os: ubuntu-22.04-arm, target: linux-arm64 }
-          - { os: macos-26, target: darwin-arm64 }
-          - { os: windows-2025, target: win32-x64 }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -75,7 +72,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-26.04, target: linux-x64 }
           - { os: ubuntu-26.04-arm, target: linux-arm64 }
     runs-on: ${{ matrix.os }}
     steps:

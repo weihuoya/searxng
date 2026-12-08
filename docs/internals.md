@@ -25,7 +25,7 @@ You need Python 3.14.10 and a C compiler (gcc/clang; MSVC on Windows). Run `buil
 
 ## Releasing
 
-`.github/workflows/release.yml` runs on `v*` tags; started by hand it is a full dry run without the npm publish job. Setting `release_tag` additionally creates a prerelease GitHub Release with only the ARM64 platform package, the main package and their checksums, still without publishing to npm. The workflow calls the ci workflow (build, smoke test and client tests on every platform), then:
+`.github/workflows/release.yml` runs on `v*` tags; started by hand it is a full dry run without the npm publish job. Setting `release_tag` additionally creates a prerelease GitHub Release with only the ARM64 platform package, the main package and their checksums, still without publishing to npm. This fork's workflow builds and tests only linux-arm64, then:
 
 1. `scripts/assemble-packages.ts` turns the build artifacts into `@searxng-js/<target>` packages (binary, `index.js` for Node, `index.bun.js` for Bun's file import, `BUILD-INFO.json` with the SHA-256, AGPL `LICENSE`, `THIRD-PARTY-NOTICES.md` with the corresponding source, `licenses/` from the bundled Python distributions and CPython).
 2. `scripts/pack.ts` packs them and the main package, adding `optionalDependencies` on the platform packages at the same version only for `npm pack`.

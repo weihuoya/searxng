@@ -1,7 +1,7 @@
 name: release
 
 # Builds and tests the binaries (the ci workflow), assembles and packs the npm
-# packages, install-tests them on every platform through a local registry, and
+# packages, install-tests them on each built platform through a local registry, and
 # on a v* tag publishes them with npm trusted publishing (OIDC, no token) and
 # creates the GitHub release. Run it by hand for a full dry run; release_tag
 # additionally publishes only the ARM64 packages to GitHub, without npm.
@@ -51,8 +51,8 @@ jobs:
         with:
           pattern: searxng-*
           path: artifacts
-      - run: bun scripts/assemble-packages.ts --artifacts artifacts --require-all
-      - run: bun scripts/pack.ts --require-all
+      - run: bun scripts/assemble-packages.ts --artifacts artifacts
+      - run: bun scripts/pack.ts
       - uses: actions/upload-artifact@v7
         with:
           name: tarballs
@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, ubuntu-26.04-arm, macos-26, windows-2025]
+        os: [ubuntu-26.04-arm]
         pm: [npm, bun]
     runs-on: ${{ matrix.os }}
     defaults:
