@@ -4,6 +4,10 @@ declare module "@searxng-js/linux-x64" {
   const path: string;
   export default path;
 }
+declare module "@searxng-js/linux-arm64" {
+  const path: string;
+  export default path;
+}
 declare module "@searxng-js/darwin-arm64" {
   const path: string;
   export default path;

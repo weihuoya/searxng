@@ -1,6 +1,6 @@
 # @searxng-js/searxng
 
-Run [SearXNG](https://github.com/searxng/searxng) from Node or Bun with no setup, and query its JSON API with a typed client. The SearXNG binary comes with the package: an optional dependency per platform (`@searxng-js/linux-x64`, `@searxng-js/darwin-arm64`, `@searxng-js/win32-x64`), of which your package manager installs the one that fits.
+Run [SearXNG](https://github.com/searxng/searxng) from Node or Bun with no setup, and query its JSON API with a typed client. The SearXNG binary comes with the package: an optional dependency per platform (`@searxng-js/linux-x64`, `@searxng-js/linux-arm64`, `@searxng-js/darwin-arm64`, `@searxng-js/win32-x64`), of which your package manager installs the one that fits.
 
 ```ts
 import { startServer } from "@searxng-js/searxng";

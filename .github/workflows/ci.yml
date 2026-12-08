@@ -27,6 +27,7 @@ jobs:
           # needs the build host's glibc or newer (22.04: 2.35). The linux-test
           # job below runs this binary on the newest Ubuntu.
           - { os: ubuntu-22.04, target: linux-x64 }
+          - { os: ubuntu-22.04-arm, target: linux-arm64 }
           - { os: macos-26, target: darwin-arm64 }
           - { os: windows-2025, target: win32-x64 }
     runs-on: ${{ matrix.os }}
@@ -67,15 +68,21 @@ jobs:
           if-no-files-found: error
 
   linux-test:
-    # The ubuntu-22.04 build on the newest Ubuntu.
+    # Each ubuntu-22.04 build on the newest Ubuntu of the same architecture.
     needs: binary
     if: ${{ !cancelled() }}
-    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-26.04, target: linux-x64 }
+          - { os: ubuntu-26.04-arm, target: linux-arm64 }
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
-          name: searxng-linux-x64
+          name: searxng-${{ matrix.target }}
           path: nuitka
       - run: chmod +x nuitka/build/searxng # artifacts drop the executable bit
       - name: Smoke test

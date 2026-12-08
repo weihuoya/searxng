@@ -156,7 +156,7 @@ All trims are build flags, small Nuitka user plugins (`strip_plugin.py`, `pyc_pl
 
 - **Linux:** the binary needs the build host's glibc or newer, because Nuitka-compiled code picks up the host's symbol versions. A local build on glibc 2.43 needs `GLIBC_2.38`. The CI build on ubuntu-22.04 needs `GLIBC_2.35` at most (checked with `objdump -T` on the binary and every unpacked `.so`), so it runs on Ubuntu 22.04, Debian 12 and newer; CI also tests it on ubuntu-26.04. The bundled extensions need ≤ 2.28 (lxml is `manylinux_2_28`, curl_cffi and libpython 2.17). To get a 2.28 floor, build in a `manylinux_2_28` container.
 - **musl/static:** not realistic. curl_cffi has musllinux wheels, but Nuitka onefile, python-build-standalone's static musl build and extension modules don't combine into a working fully static binary. Use the glibc build or a container.
-- **arm64 Linux:** the same build on an arm64 runner. All wheels exist for aarch64; it is not in CI yet.
+- **arm64 Linux:** built and tested on arm64 (`ubuntu-22.04-arm`, with newer-glibc coverage on `ubuntu-26.04-arm`) in CI.
 - **macOS:** built and tested on arm64 (`macos-26`) in CI. x86-64 would need an Intel runner (`macos-15-intel` or `macos-26-intel`). Not signed or notarized, so a downloaded binary needs `xattr -d com.apple.quarantine`.
 - **Windows:** x64 on `windows-2025` with MSVC from Visual Studio 2026. `pwd` is stubbed and `tzdata` is bundled. Stop the server by killing the process tree, not just the launcher (see Stopping). `smoke.py` does that and checks that the port is released; it also terminates only the launcher once and reports how long the orphaned child lives.
 
@@ -177,7 +177,7 @@ Estimates are compressed sizes on Linux.
 - **Strip on macOS** (`strip -x` before Nuitka re-signs). Check whether the macOS curl_cffi wheel is unstripped too.
 - **Fewer engines at run time, not in the build:** the default settings load all 261 engines, and engine modules, their traits and metrics all scale with that. `use_default_settings.engines.keep_only` cuts memory, start time and the latency of a default search; the client could take an engine list and write it. `general.enable_metrics: false` saves almost no memory: SearXNG's no-op histograms still allocate their buckets.
 - **Smaller stdlib:** `_pyrepl`, `__hello__` and similar (< 0.3 MB).
-- **CI:** cache Nuitka/ccache between runs; add linux-arm64 and macos-x64; use a manylinux_2_28 container for Linux.
+- **CI:** cache Nuitka/ccache between runs; add macos-x64; use a manylinux_2_28 container for Linux.
 
 ## Verdict
 

@@ -5,7 +5,7 @@
  * os/cpu/libc fields match. The release scripts and CI read this list too.
  */
 export interface Target {
-  id: "linux-x64" | "darwin-arm64" | "win32-x64";
+  id: "linux-x64" | "linux-arm64" | "darwin-arm64" | "win32-x64";
   os: NodeJS.Platform;
   cpu: NodeJS.Architecture;
   /** Linux only: the build needs glibc 2.35 or newer. */
@@ -15,6 +15,7 @@ export interface Target {
 
 export const TARGETS: readonly Target[] = [
   { id: "linux-x64", os: "linux", cpu: "x64", libc: "glibc", executable: "searxng" },
+  { id: "linux-arm64", os: "linux", cpu: "arm64", libc: "glibc", executable: "searxng" },
   { id: "darwin-arm64", os: "darwin", cpu: "arm64", executable: "searxng" },
   { id: "win32-x64", os: "win32", cpu: "x64", executable: "searxng.exe" },
 ];
